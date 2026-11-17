@@ -14,16 +14,20 @@ Held approvals: a paired phone or a DSH web client answers a request once. Set `
 - DSH **0.2.2-rc.1** for task APIs. On another release the bridge serves only pairing and the version handshake. The app shows the installed and supported versions so you can update the bridge on that host.
 - An OpenSSL-compatible executable on the host’s `PATH` for certificate issuance and renewal. Certificate signing and private Unix socket access have been verified on macOS with LibreSSL and OpenSSL. Linux remains unverified. Windows enrollment requires an owner-restricted IPC implementation.
 - Node **≥ 24.9** (DSH's own requirement).
-- **pnpm** on `PATH`. `dsh plugin` runs `pnpm add` in the profile. The bridge pins pnpm 11.28.5 through `packageManager`, so `corepack pnpm` works.
+- **Corepack** and **pnpm** on `PATH`. `dsh plugin` runs `pnpm add` in the profile. The bridge pins pnpm 11.28.5 through `packageManager`, so `corepack pnpm` works.
 
 ## Install and enable in a DSH profile
 
-1. Build the bridge:
+If you set up this Mac with this repository’s `scripts/bootstrap`, run this in each new terminal where you use pnpm or DSH so the shell finds the installed tools.
+
+```sh
+export PATH="$HOME/.dshm/bin:$HOME/.dshm/runtime/node_modules/.bin:$PATH"
+```
+
+1. Build the bridge from the repository root:
 
    ```sh
-   cd bridge
-   pnpm install
-   pnpm build
+   (cd bridge && corepack pnpm install && corepack pnpm build)
    ```
 
 2. Add it to the profile you run (here `web`). This links the directory into `$DSH_HOME/profiles/web` and appends `@dsh-mobile/bridge` to the profile's bundles:

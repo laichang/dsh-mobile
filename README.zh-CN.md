@@ -64,11 +64,18 @@ flowchart LR
 
 ## 快速开始
 
-两种方式都使用你已配置好模型、能运行任务的 DSH。目前 Bridge 支持 DSH `0.2.2-rc.1`。先在 **DSH 所在机器**的仓库根目录运行以下命令（需要 Node ≥ 24.9、pnpm 和 OpenSSL 兼容的命令行工具）。这里以 `web` profile 为例：
+两种方式都使用你已配置好模型、能运行任务的 DSH。目前 Bridge 支持 DSH `0.2.2-rc.1`。先在 **DSH 所在机器**的仓库根目录运行以下命令（需要 Node ≥ 24.9、Corepack、pnpm 和 OpenSSL 兼容的命令行工具）。这里以 `web` profile 为例：
+
+如果这台 Mac 用本仓库的 `scripts/bootstrap` 安装了开发环境，每次新开终端时，先让 shell 找到它安装的 pnpm 和 DSH：
 
 ```sh
-pnpm --dir bridge install
-pnpm --dir bridge build
+export PATH="$HOME/.dshm/bin:$HOME/.dshm/runtime/node_modules/.bin:$PATH"
+```
+
+然后在仓库根目录构建并启用 Bridge：
+
+```sh
+(cd bridge && corepack pnpm install && corepack pnpm build)
 dsh plugin --profile web add "$PWD/bridge"
 ```
 

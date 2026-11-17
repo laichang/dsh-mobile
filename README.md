@@ -64,13 +64,18 @@ flowchart LR
 
 ## Quick start
 
-Both the Simulator and the iPhone connect to your own DSH installation. Start with a host that can already run tasks using your configured model. The bridge supports DSH `0.2.2-rc.1` and requires Node ≥ 24.9, pnpm and an OpenSSL-compatible command-line tool.
+Both the Simulator and the iPhone connect to your own DSH installation. Start with a host that can already run tasks using your configured model. The bridge supports DSH `0.2.2-rc.1` and requires Node ≥ 24.9, Corepack, pnpm and an OpenSSL-compatible command-line tool.
+
+If you set up this Mac with this repository’s `scripts/bootstrap`, run this in each new terminal where you use pnpm or DSH so the shell finds the installed tools.
+
+```sh
+export PATH="$HOME/.dshm/bin:$HOME/.dshm/runtime/node_modules/.bin:$PATH"
+```
 
 On the **machine running DSH**, build the bridge from the repository root and add it to the profile you use. This example uses the `web` profile.
 
 ```sh
-pnpm --dir bridge install
-pnpm --dir bridge build
+(cd bridge && corepack pnpm install && corepack pnpm build)
 dsh plugin --profile web add "$PWD/bridge"
 ```
 
