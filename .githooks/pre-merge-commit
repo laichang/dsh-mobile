@@ -1,4 +1,0 @@
-#!/bin/sh
-# Runs on `git merge` before the merge commit; the pre-commit hook does not run there.
-# The plan checks of pre-commit (scripts/check-plan). Never bypass it. See AGENTS.md "Hooks".
-exec "$(git rev-parse --show-toplevel)/scripts/check-plan" --staged

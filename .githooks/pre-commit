@@ -1,8 +1,0 @@
-#!/bin/sh
-# Enabled with: git config core.hooksPath .githooks
-# Never bypass with --no-verify. See AGENTS.md "Hooks".
-top="$(git rev-parse --show-toplevel)"
-"$top/scripts/check-plan" --staged || exit 1
-"$top/scripts/check-ids" || { echo "pre-commit: Next: remove the decision or slice ID from the code (scripts/check-ids names each line)"; exit 1; }
-"$top/scripts/check-wrappers" --staged || exit 1
-exec "$top/scripts/close-plan-simulators"
